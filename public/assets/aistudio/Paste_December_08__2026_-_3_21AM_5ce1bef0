@@ -1,0 +1,1644 @@
+# Apex Dialer – Smart Phone & Call Manager
+
+## 1. Project objective
+
+Act as a Senior Android Developer, Kotlin Architect, Android Telecom Framework Specialist, UI/UX Designer and Mobile Security Engineer.
+
+Build a complete, production-ready native Android application named **Apex Dialer**, designed to replace the default Android phone application and provide a premium, highly customizable calling experience.
+
+The application should combine the best features of Google Phone, Samsung Phone, Truecaller, iPhone-style calling interfaces and modern contact management applications.
+
+The application must support actual cellular calls through the Android Telecom Framework, not just simulated calling screens.
+
+Core objectives:
+
+- Make and receive cellular calls.
+- Accept, decline and manage incoming calls.
+- Replace the default incoming and outgoing call interface.
+- Provide customizable vertical swipe gestures.
+- Display full-screen caller photographs and backgrounds.
+- Manage contacts and call history.
+- Support dual SIM devices.
+- Block unwanted callers.
+- Provide call analytics.
+- Manage business and personal contacts.
+- Provide a secure, offline-first experience.
+- Avoid unnecessary advertisements and paid third-party services.
+
+## 2. Technology stack
+
+Use the following technology stack:
+
+- Language: Kotlin
+- UI Framework: Jetpack Compose
+- Design System: Material Design 3
+- Architecture: Clean Architecture + MVVM
+- Dependency Injection: Hilt
+- Local Database: Room SQLite
+- Preferences: Jetpack DataStore
+- Background Tasks: WorkManager
+- Asynchronous Operations: Kotlin Coroutines and Flow
+- Navigation: Navigation Compose
+- Image Loading: Coil
+- Image Selection: Android Photo Picker
+- Secure Storage: Android Keystore
+- Calling Framework: Android Telecom Framework
+- Call Management: InCallService
+- Call Screening: CallScreeningService
+- Default Dialer: RoleManager.ROLE_DIALER
+- Audio Management: Telecom call endpoint APIs and compatible legacy APIs
+- Contacts: ContactsContract
+- Call History: CallLog.Calls
+- Notifications: NotificationCompat and CallStyle
+- Testing: JUnit, MockK and Compose UI Testing
+- Build System: Gradle Kotlin DSL
+- Minimum SDK: Android 10, API 29
+- Target SDK: Latest stable Google Play-compatible SDK
+
+Use maintained, mutually compatible dependencies.
+
+Do not require a PHP/MySQL backend for core functionality.
+
+## 3. Default phone application integration
+
+Implement proper Android default dialer integration.
+
+The application must:
+
+- Request the default phone application role using RoleManager.
+- Explain why the default phone role is required.
+- Register the required ACTION_DIAL intent filters.
+- Implement a functional InCallService.
+- Handle incoming, outgoing and ongoing cellular calls.
+- Support dialing through external applications.
+- Support tel: URI links.
+- Handle calls initiated from contacts and other applications.
+- Detect whether the application is currently the default dialer.
+- Handle default dialer role revocation gracefully.
+- Provide an appropriate fallback when permissions are unavailable.
+
+Use TelecomManager.placeCall() for outgoing calls.
+
+Use Android Telecom Call objects for call operations.
+
+Do not use accessibility services, unauthorized overlays, hidden APIs or background activity launch workarounds to simulate default dialer functionality.
+
+Emergency calls must follow Android's system-controlled emergency calling behavior.
+
+## 4. First launch and onboarding
+
+Create an animated, premium onboarding experience.
+
+Onboarding steps:
+
+1. Welcome to Apex Dialer.
+2. Introduce smart call management.
+3. Introduce customizable incoming call screens.
+4. Request default phone application role.
+5. Request required contacts and call history permissions.
+6. Request notification permission where applicable.
+7. Configure preferred SIM.
+8. Select incoming call gesture style.
+9. Select default call background.
+10. Select application theme.
+
+Allow users to skip optional customization steps.
+
+Provide a permission and capability status dashboard.
+
+## 5. Home screen and dashboard
+
+Create a modern home screen with:
+
+- Search bar
+- Profile avatar
+- Favorite contacts
+- Frequently contacted people
+- Recent calls
+- Missed call count
+- Today's call summary
+- Quick dial button
+- Contact shortcuts
+- Personal and business contact filters
+- SIM selection shortcut
+
+Provide configurable bottom navigation:
+
+- Recents
+- Contacts
+- Keypad
+- Favorites
+- Settings
+
+Allow users to customize the default landing screen.
+
+## 6. Professional dial pad
+
+Create a premium dial pad with:
+
+- Large numeric buttons
+- Alphabet labels
+- T9 contact search
+- International dialing
+- Country code selection
+- Paste phone number
+- Copy phone number
+- Backspace
+- Long-press backspace to clear
+- Long-press 0 for international prefix
+- Long-press 1 for voicemail where configured
+- Speed dial shortcuts
+- Haptic feedback
+- Optional keypad sounds
+- Number formatting
+- Matching contact suggestions
+- Recent matching phone numbers
+
+Provide separate SIM 1 and SIM 2 call buttons when multiple calling accounts are available.
+
+Support configurable dial pad layouts:
+
+- Classic
+- Minimal
+- Glassmorphism
+- AMOLED
+- Rounded
+- Compact
+- Large accessibility-friendly layout
+
+## 7. Full-screen incoming call interface
+
+This is the most important feature of the application.
+
+Create a beautiful, immersive, edge-to-edge incoming call screen.
+
+Display:
+
+- Caller name
+- Phone number
+- Caller photograph
+- Contact category
+- Company name where available
+- Incoming SIM information
+- Incoming call status
+- Caller location information when reliably available
+- Spam warning when applicable
+- Custom contact notes where enabled
+
+The screen should support:
+
+- Full-screen portrait images
+- Full-screen landscape images with cropping
+- Contact-specific photographs
+- Custom wallpapers
+- Gradient backgrounds
+- Solid color backgrounds
+- Blurred caller photographs
+- Animated backgrounds
+- Optional local video backgrounds
+- Dynamic color extraction
+- Configurable dark overlay
+- Automatic text contrast adjustment
+
+Support incoming calls when:
+
+- The device is unlocked.
+- The device is locked.
+- The screen is turned off.
+- Another application is open.
+- Apex Dialer is in the background.
+- The Apex Dialer process needs to be recreated.
+
+Use Android-supported incoming call notifications and full-screen intents where permitted.
+
+When full-screen presentation is unavailable or restricted, provide a functional heads-up CallStyle notification with answer and decline actions.
+
+Never bypass Android lock screen security.
+
+## 8. Vertical drag-to-answer and decline system
+
+Implement a premium gesture-based incoming call control.
+
+The default gesture system should use a central draggable circular phone control positioned near the bottom of the screen.
+
+### Default vertical gesture behavior
+
+- Drag upward to answer the call.
+- Drag downward to decline the call.
+- Release before reaching the activation threshold to cancel the gesture.
+- Return the control to its original position with a spring animation.
+
+Display:
+
+- Green answer target above the control.
+- Red decline target below the control.
+- Directional arrows.
+- Animated gesture guidance.
+- Progress-based color transitions.
+- Haptic feedback when reaching the activation threshold.
+
+Implement:
+
+- Configurable drag activation threshold.
+- Gesture velocity detection.
+- Smooth spring animations.
+- Animated icon transitions.
+- Accidental touch prevention.
+- Gesture cancellation.
+- One-time call action execution.
+- Call state validation before answering or declining.
+
+The gesture must remain reliable even when the caller disconnects during interaction.
+
+Use Jetpack Compose pointer input, Animatable, offset calculations and appropriate gesture APIs.
+
+Do not trigger answer or decline until the gesture satisfies the configured activation requirements.
+
+## 9. Multiple incoming call gesture styles
+
+Allow users to select from multiple gesture styles.
+
+### Style 1 – Vertical drag
+
+- Swipe up to answer.
+- Swipe down to decline.
+
+### Style 2 – Dual vertical sliders
+
+- Drag the green phone control upward to answer.
+- Drag the red phone control upward to decline.
+
+### Style 3 – Horizontal slider
+
+- Swipe right to answer.
+- Swipe left to decline.
+
+### Style 4 – iPhone-inspired slider
+
+- Slide to answer.
+- Separate decline action where appropriate.
+
+### Style 5 – Classic buttons
+
+- Green answer button.
+- Red decline button.
+
+### Style 6 – Circular drag
+
+- Drag the central phone icon toward the answer or decline target.
+
+### Style 7 – Minimal gesture
+
+- Full-width gesture interaction with minimal visual controls.
+
+### Style 8 – Accessibility mode
+
+- Large, clearly labeled answer and decline buttons.
+- TalkBack support.
+- No mandatory gesture interaction.
+
+Provide a live interactive preview for every gesture style.
+
+Allow customization of:
+
+- Gesture direction
+- Gesture sensitivity
+- Slider size
+- Slider position
+- Icon style
+- Answer color
+- Decline color
+- Animation speed
+- Haptic intensity
+- Gesture instruction text
+
+## 10. Call background and wallpaper studio
+
+Create a dedicated Call Background Studio.
+
+Allow users to personalize incoming and outgoing call screens using:
+
+- Images from device gallery
+- Camera photographs
+- Contact photographs
+- Built-in wallpapers
+- Abstract gradients
+- Nature backgrounds
+- Dark AMOLED backgrounds
+- Professional business backgrounds
+- Minimal backgrounds
+- Local video backgrounds
+- Animated particle backgrounds
+- Geometric animations
+
+Provide image editing tools:
+
+- Crop
+- Zoom
+- Pan
+- Rotate
+- Flip
+- Brightness
+- Contrast
+- Saturation
+- Blur
+- Vignette
+- Color tint
+- Overlay opacity
+- Gradient overlay
+- Background positioning
+
+Support different image scaling modes:
+
+- Fill screen
+- Fit screen
+- Center crop
+- Stretch
+- Original aspect ratio
+
+Allow users to adjust image position to prevent the caller name and call controls from covering important parts of the photograph.
+
+Provide live previews for:
+
+- Incoming call
+- Outgoing call
+- Ongoing call
+- Locked-screen call
+- Unknown caller
+
+Store selected images in appropriate application-controlled storage with durable access.
+
+Optimize large images and video files to avoid delays during incoming calls.
+
+Use static fallback backgrounds if animated content cannot load immediately.
+
+## 11. Contact-specific call themes
+
+Allow individual contacts to have personalized calling experiences.
+
+Each contact can have:
+
+- Full-screen incoming call photograph
+- Outgoing call background
+- Ongoing call background
+- Custom ringtone where supported
+- Custom vibration preference where supported
+- Custom accent color
+- Custom gesture style
+- Custom caller name font
+- Custom call screen layout
+- Custom animation
+- Contact category
+- Private notes
+
+Provide group-based themes for:
+
+- Family
+- Friends
+- Office
+- Clients
+- Business
+- Vendors
+- VIP contacts
+- Unknown callers
+
+Theme priority:
+
+1. Individual contact theme.
+2. Contact group theme.
+3. SIM-specific theme.
+4. Global default theme.
+
+Support random background rotation from user-selected collections.
+
+## 12. Call theme designer
+
+Build a complete call screen theme editor.
+
+Allow users to configure:
+
+- Caller name position
+- Caller name font size
+- Caller name font weight
+- Caller name color
+- Phone number position
+- Phone number visibility
+- Caller photograph shape
+- Contact category visibility
+- SIM indicator position
+- Call control position
+- Button size
+- Button shape
+- Button opacity
+- Background blur
+- Background dimming
+- Glassmorphism effects
+- Gradient overlays
+- Clock visibility
+- Status bar appearance
+- Navigation bar appearance
+- Animation style
+
+Provide drag-and-position functionality for supported call screen components.
+
+Keep critical call controls inside safe interaction areas.
+
+Include:
+
+- Live preview
+- Reset to default
+- Save as custom theme
+- Duplicate theme
+- Rename theme
+- Delete theme
+- Import theme
+- Export theme
+- Apply theme globally
+- Apply theme to selected contacts
+
+Theme exports must not contain contact photographs or personal information unless explicitly selected.
+
+## 13. Built-in premium call screen themes
+
+Include at least 15 professionally designed themes:
+
+1. Midnight AMOLED
+2. iOS-inspired Glass
+3. Neon Cyberpunk
+4. Full Portrait
+5. Royal Gold
+6. Ocean Blue
+7. Cosmic Purple
+8. Minimal White
+9. Forest Green
+10. Professional Business
+11. Dynamic Gradient
+12. Cinematic Blur
+13. Futuristic HUD
+14. Retro Classic
+15. Luxury Black and Silver
+
+Each theme should include:
+
+- Incoming call layout
+- Outgoing call layout
+- Ongoing call layout
+- Background configuration
+- Typography
+- Button styling
+- Gesture configuration
+- Animation configuration
+- Accessibility fallback
+
+Do not use copyrighted wallpapers, logos or proprietary assets without permission.
+
+## 14. Incoming call quick actions
+
+Provide additional actions during incoming calls:
+
+- Silence ringtone
+- Decline with quick response
+- Set callback reminder
+- View contact details
+- View recent call history
+- View contact notes
+- Block unknown caller after confirmation
+- Report locally as spam
+
+Quick response templates:
+
+- I am busy right now.
+- I will call you back shortly.
+- I am in a meeting.
+- Please send me a message.
+- I am driving.
+- I will contact you later.
+
+Allow users to create and edit quick responses.
+
+Use supported Android Telecom response mechanisms where available.
+
+For unsupported SMS operations, open the system messaging application with a prepared message rather than silently sending unauthorized SMS.
+
+## 15. Outgoing call screen
+
+Create a premium outgoing call interface.
+
+Display:
+
+- Full-screen contact background
+- Caller name
+- Phone number
+- Selected SIM
+- Calling status
+- Connecting status
+- Ringing status where available
+- Call duration after connection
+- End call button
+- Audio output controls
+
+Provide smooth transitions between:
+
+- Dialing
+- Connecting
+- Ringing
+- Active call
+- Disconnected
+- Failed call
+
+Use actual Telecom call state rather than simulated timers.
+
+## 16. Ongoing call interface
+
+Implement complete active call management.
+
+Provide controls for:
+
+- Mute and unmute
+- Speaker
+- Earpiece
+- Bluetooth audio
+- Wired headset
+- Audio output selection
+- Hold
+- Resume
+- Add call
+- Merge calls
+- Swap calls
+- DTMF keypad
+- End call
+- Manage conference participants
+
+Display:
+
+- Contact name
+- Contact photograph
+- Phone number
+- Call duration
+- Active SIM
+- Audio route
+- Call state
+- Conference participant count
+
+Enable controls only when the current Telecom call exposes the required capability.
+
+Support multiple simultaneous calls and call waiting.
+
+## 17. Minimized ongoing call experience
+
+When users leave the active call screen:
+
+- Maintain an ongoing call notification.
+- Display call duration where supported.
+- Provide return-to-call action.
+- Provide end-call action.
+- Provide supported mute and audio controls.
+- Restore the correct call screen when reopened.
+
+Use Android-supported notification and activity behavior.
+
+Do not require unauthorized floating overlays.
+
+## 18. Call history management
+
+Create an advanced call history screen.
+
+Support:
+
+- All calls
+- Incoming calls
+- Outgoing calls
+- Missed calls
+- Rejected calls
+- Blocked calls where available
+- Unknown callers
+- SIM 1 calls
+- SIM 2 calls
+- Personal calls
+- Business calls
+
+Display:
+
+- Contact name
+- Phone number
+- Contact photograph
+- Call type
+- Call date
+- Call time
+- Call duration
+- SIM information
+- Repeated call count
+
+Provide actions:
+
+- Call back
+- Send SMS
+- Open WhatsApp where installed
+- Add to contacts
+- Edit contact
+- Copy number
+- Share number
+- Block number
+- Add call notes
+- Set reminder
+- Delete call entry
+- Delete selected entries
+- Clear call history
+- Export call history
+
+Group repeated calls from the same number while allowing individual entries to be expanded.
+
+Synchronize with the Android system call log when authorized.
+
+Avoid creating duplicate call history entries.
+
+## 19. Contact management
+
+Build a complete contact manager.
+
+Support:
+
+- Add contact
+- Edit contact
+- Delete contact
+- Merge duplicate contacts
+- Multiple phone numbers
+- Multiple email addresses
+- Contact photographs
+- Full-screen call photographs
+- Company name
+- Job designation
+- Address
+- Birthday
+- Anniversary
+- Website
+- Notes
+- Custom labels
+- Contact groups
+- Favorite contacts
+
+Support device, Google and other Android contact accounts where available through ContactsContract.
+
+Provide:
+
+- Alphabetical navigation
+- T9 search
+- Name search
+- Phone number search
+- Company search
+- Contact group filters
+- Duplicate detection
+- VCF import
+- VCF export
+- Contact sharing
+- QR contact sharing
+
+Do not silently merge or delete contacts.
+
+## 20. Speed dial and favorites
+
+Provide customizable speed dial shortcuts.
+
+Features:
+
+- Assign numbers 2–9 to favorite contacts.
+- Large photo-based favorite cards.
+- Frequently contacted people.
+- Pin contacts.
+- Reorder favorites.
+- Create favorite groups.
+- Quick call.
+- Quick message.
+- Quick WhatsApp shortcut.
+- Preferred SIM per contact.
+
+Include optional home screen contact shortcuts.
+
+## 21. Dual SIM management
+
+Implement proper multi-SIM support using Android PhoneAccount information.
+
+Provide:
+
+- SIM 1 and SIM 2 identification where available
+- SIM-specific names
+- SIM-specific colors
+- Preferred SIM for outgoing calls
+- Always ask which SIM to use
+- Preferred SIM per contact
+- Preferred SIM per contact group
+- SIM-specific call history
+- SIM-specific call backgrounds
+- SIM-specific analytics
+
+Support eSIM calling accounts where exposed by Android.
+
+Do not attempt to modify carrier-controlled SIM settings using hidden APIs.
+
+## 22. Caller identification
+
+Create a privacy-focused caller identification module.
+
+Identify callers using:
+
+- Device contacts
+- Local call history
+- User-defined caller names
+- Local business contact directory
+- User-imported spam lists
+- Optional trusted caller identification services
+
+Display:
+
+- Known caller
+- Unknown caller
+- Business caller
+- Previously contacted caller
+- Blocked caller
+- Suspected spam caller
+
+Do not fabricate caller identities, geographic locations or spam reputation scores.
+
+Do not claim to provide Truecaller-level global caller identification without a legitimate caller identification database.
+
+Do not upload the user's contacts or call history without explicit informed consent.
+
+## 23. Spam protection and call blocking
+
+Implement Android CallScreeningService where the user grants the required call screening role.
+
+Provide blocking options:
+
+- Specific phone numbers
+- Unknown numbers where supported
+- Private or hidden numbers where supported
+- User-defined number prefixes
+- International number patterns
+- User-defined spam lists
+- Repeated unwanted callers
+- Configurable allowlists
+
+Provide:
+
+- Blocked number manager
+- Spam call history
+- Block reason
+- Temporary blocking
+- Unblock number
+- Import blocklist
+- Export blocklist
+- Whitelist management
+- Emergency and important contact safeguards
+
+Allow screening rules to:
+
+- Allow call
+- Silence call
+- Reject call
+- Disallow call where supported
+
+Return screening decisions within Android's required time limits.
+
+Keep screening logic fast and locally available.
+
+## 24. Smart call rules
+
+Create an advanced call automation module.
+
+Allow users to configure rules based on:
+
+- Caller number
+- Contact group
+- Contact category
+- Time of day
+- Day of week
+- Selected SIM
+- Unknown caller status
+- Repeated call attempts
+- Business hours
+
+Supported actions:
+
+- Allow call
+- Silence call where supported
+- Reject call where supported
+- Apply call theme
+- Display contact notes
+- Create callback reminder
+- Apply local category
+- Flag for follow-up
+
+Example rules:
+
+- Silence unknown callers outside business hours.
+- Allow family contacts at all times.
+- Apply business call theme to client contacts.
+- Create reminders for missed client calls.
+- Allow repeated callers under a configurable exception policy.
+
+Provide rule priority, conflict handling, enable/disable options and execution history.
+
+Avoid automatic answering by default.
+
+## 25. Business call management
+
+Create a dedicated productivity module for professionals, freelancers and small business owners.
+
+Features:
+
+- Business contact classification
+- Client call history
+- Vendor call history
+- Contact-specific project information
+- Call notes
+- Follow-up tracking
+- Callback reminders
+- Pending client calls
+- Missed business calls
+- Call outcome tracking
+
+Call outcome options:
+
+- New inquiry
+- Follow-up required
+- Quotation requested
+- Quotation submitted
+- Payment discussion
+- Project discussion
+- Meeting scheduled
+- Support request
+- Completed
+- Not interested
+
+Allow users to create custom call outcomes.
+
+Provide a configurable post-call screen to record notes and schedule follow-ups.
+
+Do not automatically display sensitive business notes on the lock screen.
+
+## 26. Call notes and reminders
+
+Allow users to attach notes to:
+
+- Individual contacts
+- Individual calls
+- Phone numbers
+- Business inquiries
+
+Reminder features:
+
+- Call back in 15 minutes
+- Call back in 30 minutes
+- Call back in 1 hour
+- Call back tomorrow
+- Select custom date and time
+- Recurring follow-up
+- Mark completed
+- Reschedule
+- Cancel reminder
+
+Provide notification actions:
+
+- Call now
+- Snooze
+- Mark completed
+
+Use WorkManager or appropriate Android scheduling APIs depending on reminder requirements.
+
+## 27. Call analytics dashboard
+
+Build a professional call analytics dashboard using locally available call history.
+
+Display:
+
+- Total calls
+- Incoming calls
+- Outgoing calls
+- Missed calls
+- Rejected calls
+- Total talk time
+- Average call duration
+- Longest call
+- Most frequently contacted people
+- Most active calling hours
+- Daily call volume
+- Weekly call volume
+- Monthly call volume
+- SIM-wise usage
+- Business versus personal calls
+- Pending callbacks
+- Missed business calls
+
+Provide charts:
+
+- Daily call trend
+- Weekly call trend
+- Monthly call trend
+- Call type distribution
+- Hourly activity heatmap
+- SIM usage comparison
+- Top contacts by call duration
+
+Provide date range filters and CSV/PDF report export.
+
+Clearly identify incomplete analytics when call history permissions or records are unavailable.
+
+## 28. Call recording capability and limitations
+
+Treat call recording as an optional capability-dependent module.
+
+Modern Android versions restrict access to cellular call audio, including for many third-party default dialer applications.
+
+Requirements:
+
+- Detect whether legitimate recording functionality is available.
+- Use only officially supported recording mechanisms.
+- Disable recording controls on unsupported devices.
+- Explain device, Android version and manufacturer limitations.
+- Require appropriate consent.
+- Provide visible recording indicators where applicable.
+- Store recordings securely.
+- Provide recording deletion and export controls.
+
+Do not use accessibility service abuse, root exploits, hidden APIs or misleading microphone-only recordings to claim full two-way cellular call recording.
+
+Do not advertise universal call recording support.
+
+## 29. Ringtone and sound customization
+
+Create a ringtone management screen.
+
+Support:
+
+- System ringtone selection
+- Contact-specific ringtone
+- Local audio file selection
+- Ringtone preview
+- Default ringtone management where authorized
+- Keypad sound configuration
+- Haptic feedback configuration
+- Incoming call vibration preferences where supported
+
+Respect:
+
+- Silent mode
+- Do Not Disturb
+- System volume settings
+- Carrier and manufacturer restrictions
+
+Do not override system audio policies without appropriate user authorization.
+
+## 30. Notifications and missed call management
+
+Implement:
+
+- Incoming call notifications
+- Ongoing call notifications
+- Missed call notifications
+- Callback reminders
+- Business follow-up reminders
+- Blocked call notifications where appropriate
+
+Notification actions:
+
+- Answer
+- Decline
+- Call back
+- Message
+- Return to call
+- Mark reminder completed
+
+Support notification privacy settings.
+
+Use high-priority call notifications and full-screen intents only for legitimate incoming call use cases.
+
+## 31. Privacy and security
+
+Implement:
+
+- Optional biometric application lock
+- PIN protection
+- Encrypted private contact notes
+- Encrypted sensitive application data
+- Secure backup
+- Sensitive notification controls
+- Optional screenshot protection
+- Private contact group protection
+- Secure attachment and wallpaper storage
+- Permission transparency
+- Local data deletion
+
+Application locking must never prevent users from answering, declining or ending an active call.
+
+Do not interfere with emergency calling.
+
+Never upload contacts, call logs or caller photographs without explicit permission.
+
+Avoid unnecessary network access.
+
+## 32. Backup and restore
+
+Provide encrypted backup and restore functionality for:
+
+- Application settings
+- Custom call themes
+- Wallpapers
+- Contact-specific themes
+- Favorites
+- Speed dial settings
+- Blocklists
+- Call rules
+- Contact notes
+- Callback reminders
+- Business call records
+- Optional call history exports
+
+Support:
+
+- Manual backup
+- Password-protected backup
+- Selective restore
+- Backup validation
+- Backup format versioning
+- Storage Access Framework
+- Local file export
+
+Do not silently overwrite system contacts or call history during restore.
+
+## 33. Application screens
+
+Implement the following screens:
+
+1. Splash screen
+2. Onboarding
+3. Default dialer setup
+4. Permission manager
+5. Home dashboard
+6. Dial pad
+7. T9 search
+8. Recent calls
+9. Missed calls
+10. Call details
+11. Contacts
+12. Contact details
+13. Add contact
+14. Edit contact
+15. Contact groups
+16. Duplicate contacts
+17. Favorites
+18. Speed dial
+19. Incoming call
+20. Outgoing call
+21. Ongoing call
+22. Call waiting
+23. Conference call
+24. In-call keypad
+25. Audio route selector
+26. Quick decline responses
+27. Post-call summary
+28. Call notes
+29. Callback reminders
+30. Business call dashboard
+31. Call analytics
+32. Blocked numbers
+33. Spam management
+34. Smart call rules
+35. Call background studio
+36. Wallpaper gallery
+37. Wallpaper editor
+38. Call theme gallery
+39. Call theme designer
+40. Gesture customization
+41. Interactive call screen preview
+42. Contact-specific themes
+43. SIM management
+44. Ringtone settings
+45. Notification settings
+46. Security settings
+47. Backup and restore
+48. Storage management
+49. Diagnostics
+50. General settings
+51. About application
+
+## 34. UI/UX design system
+
+Create a premium interface with modern typography, subtle animations, rounded cards, clean layouts and professional spacing.
+
+Support:
+
+- Light mode
+- Dark mode
+- AMOLED black mode
+- System theme
+- Material dynamic colors
+- Custom accent colors
+- Compact layout
+- Large text layout
+- Reduced motion
+- One-handed operation
+- Tablet and foldable layouts
+- TalkBack accessibility
+
+Suggested color palette:
+
+- Primary: #2563EB
+- Secondary: #7C3AED
+- Background: #0B1120
+- Surface: #111827
+- Elevated Surface: #1E293B
+- Text Primary: #F8FAFC
+- Text Secondary: #94A3B8
+- Answer Green: #22C55E
+- Decline Red: #EF4444
+- Warning Amber: #F59E0B
+
+Use edge-to-edge layouts while respecting system insets, display cutouts and gesture navigation.
+
+Critical call controls must always remain readable and accessible regardless of wallpaper selection.
+
+## 35. Local database schema
+
+Design a normalized Room SQLite database.
+
+Include entities:
+
+- app_settings
+- contact_metadata
+- contact_groups
+- contact_group_members
+- contact_notes
+- contact_themes
+- favorite_contacts
+- speed_dial_entries
+- call_metadata
+- call_notes
+- call_outcomes
+- callback_reminders
+- business_contacts
+- blocked_numbers
+- spam_records
+- call_rules
+- call_rule_conditions
+- call_rule_actions
+- call_rule_history
+- call_themes
+- theme_components
+- wallpaper_assets
+- wallpaper_collections
+- wallpaper_collection_items
+- gesture_configurations
+- quick_responses
+- sim_preferences
+- ringtone_preferences
+- recording_metadata
+- backup_history
+- diagnostic_logs
+
+Use stable identifiers, indexes, foreign keys and appropriate unique constraints.
+
+Use Android Contacts and CallLog providers as the authoritative sources for system contacts and call history.
+
+Store application-specific metadata separately.
+
+Avoid unnecessary duplication of sensitive system records.
+
+## 36. Project folder structure
+
+Use a scalable modular architecture:
+
+```text
+ApexDialer/
+├── app/
+├── core/
+│   ├── common/
+│   ├── telecom/
+│   ├── database/
+│   ├── datastore/
+│   ├── security/
+│   ├── permissions/
+│   ├── notifications/
+│   ├── contacts/
+│   ├── calllog/
+│   ├── media/
+│   ├── designsystem/
+│   └── testing/
+├── services/
+│   ├── incall/
+│   ├── screening/
+│   └── reminders/
+├── feature/
+│   ├── onboarding/
+│   ├── dashboard/
+│   ├── dialpad/
+│   ├── incomingcall/
+│   ├── outgoingcall/
+│   ├── ongoingcall/
+│   ├── conference/
+│   ├── callhistory/
+│   ├── contacts/
+│   ├── favorites/
+│   ├── speeddial/
+│   ├── blocking/
+│   ├── spam/
+│   ├── rules/
+│   ├── callnotes/
+│   ├── reminders/
+│   ├── business/
+│   ├── analytics/
+│   ├── themes/
+│   ├── wallpaperstudio/
+│   ├── gesturestudio/
+│   ├── simmanagement/
+│   ├── ringtones/
+│   ├── backup/
+│   └── settings/
+├── build-logic/
+├── gradle/
+└── docs/
+```
+
+Separate Telecom service lifecycle management from UI lifecycle management.
+
+Do not maintain active Call objects directly inside individual Compose screens.
+
+## 37. Android Telecom architecture
+
+Implement a centralized call management architecture containing:
+
+- ApexInCallService
+- ApexCallScreeningService
+- TelecomRepository
+- CallRepository
+- CallStateManager
+- CallActionHandler
+- CallAudioController
+- CallNotificationManager
+- IncomingCallCoordinator
+- CallThemeResolver
+- PhoneAccountRepository
+- ContactRepository
+- CallHistoryRepository
+- CallReminderScheduler
+
+Maintain a reactive StateFlow representing current calls and available capabilities.
+
+Support call states:
+
+- New
+- Connecting
+- Dialing
+- Ringing
+- Active
+- Holding
+- Disconnecting
+- Disconnected
+- Audio processing where applicable
+- Unknown
+
+Implement call actions using supported Android Telecom APIs:
+
+- answer()
+- reject()
+- disconnect()
+- hold()
+- unhold()
+- playDtmfTone()
+- stopDtmfTone()
+- conference()
+- mergeConference()
+- swapConference()
+
+Select APIs according to Android version and actual call capabilities.
+
+Register and unregister call callbacks correctly.
+
+Handle multiple calls, process recreation, service rebinding and remote disconnection.
+
+## 38. Incoming call performance requirements
+
+The incoming call screen is a critical real-time interface.
+
+Prioritize:
+
+- Immediate availability of answer and decline controls
+- Minimal cold-start latency
+- Cached contact lookup
+- Cached call theme configuration
+- Preprocessed wallpapers
+- Memory-efficient image decoding
+- Lightweight initial composition
+- Non-blocking database access
+- No mandatory internet requests
+- No advertisements
+- No loading screen blocking call controls
+
+Render a functional default call interface immediately.
+
+Load high-resolution wallpapers and optional animations asynchronously.
+
+If any customization fails, preserve full call functionality.
+
+## 39. Interactive call simulator
+
+Create a dedicated call screen testing and preview module.
+
+Allow users to simulate:
+
+- Incoming call
+- Outgoing call
+- Active call
+- Unknown caller
+- Spam caller
+- Business caller
+- Family contact
+- Dual SIM call
+- Call waiting
+- Conference call
+- Missed call
+
+Allow users to test:
+
+- Vertical drag gestures
+- Horizontal drag gestures
+- Background images
+- Video backgrounds
+- Typography
+- Button positions
+- Animations
+- Haptic feedback
+- Dark overlays
+- Accessibility layouts
+
+Simulation must be clearly labeled as a preview and must never initiate a real call.
+
+Use a separate mock call state provider for previews and automated UI tests.
+
+## 40. Advanced optional features
+
+Design the architecture to support future modules:
+
+- Home screen contact widgets
+- Recent call widgets
+- Speed dial widgets
+- Missed call widgets
+- Smart contact QR sharing
+- Birthday reminders
+- Anniversary reminders
+- Contact interaction timeline
+- Business contact CRM
+- Local call classification
+- Voice-based contact search
+- Optional on-device AI suggestions
+- Contact relationship management
+- Custom call screen theme packs
+- Theme sharing
+- Wear OS companion
+- Android Auto integration where supported
+- Optional cloud backup
+- Optional multi-device synchronization
+- VoIP calling as a separate future module
+
+Keep cellular calling functionality independent of optional cloud services.
+
+## 41. Error handling and diagnostics
+
+Handle:
+
+- Default dialer role unavailable
+- Default dialer role revoked
+- Missing permissions
+- Telecom service disconnection
+- Incoming call ended before UI opens
+- Invalid call state
+- Unsupported call action
+- Missing SIM
+- SIM unavailable
+- Airplane mode
+- No cellular service
+- Bluetooth disconnection
+- Contact lookup failure
+- Wallpaper loading failure
+- Full-screen intent unavailable
+- Database migration failure
+- Insufficient storage
+
+Provide a diagnostics screen showing:
+
+- Default dialer status
+- Call screening role status
+- Permission status
+- Available phone accounts
+- Notification status
+- Full-screen notification capability
+- Last Telecom service connection
+- Application version
+- Android version
+- Device manufacturer
+- Sanitized diagnostic logs
+
+Do not include private phone numbers, contact names or sensitive call details in exported diagnostics by default.
+
+## 42. Testing requirements
+
+Create comprehensive automated and manual tests.
+
+Test:
+
+- Default dialer role acquisition
+- Incoming call handling
+- Outgoing call handling
+- Answering calls
+- Declining calls
+- Ending calls
+- Vertical swipe gestures
+- Gesture cancellation
+- Accidental touch prevention
+- Call waiting
+- Multiple active calls
+- Conference calls
+- Dual SIM selection
+- Bluetooth routing
+- Speaker routing
+- DTMF keypad
+- Contact management
+- Call history
+- Call screening
+- Wallpaper rendering
+- Theme priority resolution
+- Callback reminders
+- Process recreation
+- Screen-off incoming calls
+- Locked-device incoming calls
+- Background incoming calls
+- Permission revocation
+- Accessibility
+- Database migrations
+- Backup and restore
+
+Test on physical Android devices from multiple manufacturers, including:
+
+- Google Pixel
+- Samsung
+- Xiaomi
+- Redmi
+- OnePlus
+- Oppo
+- Vivo
+- Realme
+- Motorola
+
+Do not assume emulator testing is sufficient for actual cellular calling behavior.
+
+## 43. Development phases
+
+### Phase 1 – Foundation
+
+- Android Studio project
+- Modular architecture
+- Compose design system
+- Room database
+- Navigation
+- Permissions
+- Default dialer role
+- Telecom service integration
+
+### Phase 2 – Core calling
+
+- Dial pad
+- Outgoing calls
+- Incoming calls
+- Answer and decline
+- Ongoing call controls
+- Audio routing
+- Call waiting
+- Dual SIM
+
+### Phase 3 – Premium call interface
+
+- Vertical drag gestures
+- Multiple gesture styles
+- Full-screen backgrounds
+- Wallpaper editor
+- Contact-specific themes
+- Theme designer
+- Call simulator
+
+### Phase 4 – Contacts and history
+
+- Contact management
+- T9 search
+- Favorites
+- Speed dial
+- Call history
+- Call notes
+- Quick responses
+
+### Phase 5 – Smart management
+
+- Call screening
+- Blocking
+- Spam management
+- Smart rules
+- Callback reminders
+- Business call management
+- Analytics
+
+### Phase 6 – Security and personalization
+
+- Biometric lock
+- Secure storage
+- Ringtones
+- Backup and restore
+- Widgets
+- Accessibility
+- Performance optimization
+
+### Phase 7 – Production release
+
+- Physical device testing
+- OEM compatibility testing
+- Security review
+- Google Play permission policy review
+- Privacy policy
+- Data Safety documentation
+- Signed APK
+- Android App Bundle
+- Release documentation
+
+## 44. Mandatory development instructions
+
+1. Do not generate only mock screens.
+2. Implement actual Android Telecom functionality.
+3. Generate complete, compilable Kotlin code.
+4. Use officially supported Android APIs.
+5. Never interfere with emergency calls.
+6. Do not abuse accessibility services.
+7. Do not bypass Android permission restrictions.
+8. Do not rely on unauthorized overlays.
+9. Preserve core call functionality if customization fails.
+10. Implement all critical call actions using actual call state.
+11. Avoid unnecessary paid services.
+12. Do not require an internet connection for cellular call management.
+13. Build and test after each development phase.
+14. Do not leave critical features as TODO comments.
+15. Use proper loading, empty and error states.
+16. Support Android version-specific capabilities.
+17. Document unsupported device and manufacturer features.
+18. Prioritize reliability over visual effects.
+19. Follow Google Play call log, SMS and full-screen intent policies.
+20. Never falsely advertise unsupported call recording or caller identification functionality.
+
+## 45. Expected deliverables
+
+Generate:
+
+- Complete Android Studio project
+- Kotlin source code
+- Jetpack Compose screens
+- Android Telecom integration
+- InCallService implementation
+- CallScreeningService implementation
+- Default dialer role implementation
+- Incoming call gesture engine
+- Call theme designer
+- Wallpaper studio
+- Contact manager
+- Call history manager
+- Room database
+- Business call management
+- Analytics dashboard
+- Notification system
+- Secure backup system
+- Unit tests
+- Integration tests
+- Compose UI tests
+- Android manifest
+- Gradle configuration
+- R8/ProGuard configuration
+- README.md
+- Architecture documentation
+- Database documentation
+- Android permission documentation
+- OEM compatibility documentation
+- Privacy policy draft
+- Build and deployment instructions
+
+Before implementation, generate:
+
+1. Complete system architecture.
+2. Module dependency diagram.
+3. Database ER diagram.
+4. Android Telecom lifecycle diagram.
+5. Incoming call handling sequence.
+6. Vertical gesture state machine.
+7. Call screen navigation map.
+8. Permission and role matrix.
+9. Android version compatibility matrix.
+10. OEM testing checklist.
+11. Development roadmap.
+12. Acceptance criteria for each phase.
+
+Then implement the application systematically, beginning with the actual default dialer and Telecom integration before developing advanced customization features.
+
+The final product must be a fully functional, reliable, premium Android phone application that provides an exceptional personalized calling experience.

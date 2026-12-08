@@ -1,0 +1,6 @@
+{
+  "name": "Apex Dialer",
+  "description": "Smart Android phone dialer and call manager featuring Android Telecom integration, customizable full-screen call themes, vertical swipe gestures, call screening, business call tracking, and offline-first security.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

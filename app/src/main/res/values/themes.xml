@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ApexDialer" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B1120</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.ApexDialer.CallScreen" parent="Theme.ApexDialer">
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowBackground">#050814</item>
+    </style>
+</resources>
